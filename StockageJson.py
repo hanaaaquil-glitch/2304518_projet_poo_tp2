@@ -29,3 +29,7 @@ class StockageJson:
                     raise ValueError("Le mot de passe doit etre du texte")
             return loaded_data
 
+        def sauvegarder(self, entrees):
+            with open(self.fichier, "w", encoding="utf-8") as fichier:
+                json.dump(entrees, fichier, ensure_ascii=False, indent=4)
+
