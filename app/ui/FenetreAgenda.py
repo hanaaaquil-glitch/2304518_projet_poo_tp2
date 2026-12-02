@@ -1,19 +1,3 @@
-from PySide6.QtWidgets import (
-    QMainWindow,
-    QWidget,
-    QVBoxLayout,
-    QLabel,
-    QScrollArea,
-    QDialog,
-    QLineEdit,
-    QPushButton,
-    QHBoxLayout,
-    QMessageBox,
-)
-
-from StockageJson import StockageJson
-
-
 from PySide6.QtWidgets import QLabel, QMainWindow, QVBoxLayout, QWidget
 
 
