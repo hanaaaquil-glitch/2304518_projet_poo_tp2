@@ -14,31 +14,22 @@ from PySide6.QtWidgets import (
 from StockageJson import StockageJson
 
 
-class FenetreAgenda(QWidget):
-    def __init__(self, fichier=None):
+from PySide6.QtWidgets import QLabel, QMainWindow, QVBoxLayout, QWidget
+
+
+class FenetreAgenda(QMainWindow):
+    def __init__(self) -> None:
         super().__init__()
-
-        self.setWindowTitle("Mon coffre-fort")
+        self.setWindowTitle("Mes remises")
         self.resize(600, 450)
-
-        self.storage = StockageJson(fichier)
-        self.entrees = []
-        self.entree_modifiee = None
-        self.chargement_reussi = False
-        self.erreur_chargement = ""
-        try:
-            self.entrees = self.storage.charger()
-            self.chargement_reussi = True
-
-        except ValueError as erreur:
-            self.erreur_chargement = (
-                f"Les données sont invalides : {erreur}"
-            )
-
-        except Exception as erreur:
-            self.erreur_chargement = (
-                f"Impossible de lire le fichier : {erreur}"
-            )
-
         self.init_ui()
 
+    def init_ui(self) -> None:
+        contenu = QWidget()
+        layout = QVBoxLayout(contenu)
+
+        layout.addWidget(QLabel("Mes remises"))
+        self.message = QLabel("Aucune échéance à afficher.")
+        layout.addWidget(self.message)
+
+        self.setCentralWidget(contenu)
