@@ -2,19 +2,19 @@ from abc import ABC, abstractmethod
 from datetime import date as Date
 
 
-class EchanceInvalideError(ValueError):
+class EcheanceInvalideError(ValueError):
     """Une donnée de l'échéance est invalide."""
 
 
 class Echeance(ABC):
     def __init__(
         self,
-        id_echance: str,
+        id_echeance: str,
         titre: str,
         cours: str,
         date_echance: Date,
         terminee: bool = False,) -> None:
-        self._id_echance = id_echance
+        self._id_echance = id_echeance
         self.titre = titre
         self.cours = cours
         self.date = date_echance
@@ -32,7 +32,7 @@ class Echeance(ABC):
     def titre(self, valeur: str) -> None:
         valeur = valeur.strip()
         if not valeur:
-            raise EchanceInvalideError("Le titre est obligatoire.")
+            raise EcheanceInvalideError("Le titre est obligatoire.")
         self._titre = valeur
 
     @property
@@ -43,7 +43,7 @@ class Echeance(ABC):
     def cours(self, valeur: str) -> None:
         valeur = valeur.strip()
         if not valeur:
-            raise EchanceInvalideError("Le nom du cours est obligatoire.")
+            raise EcheanceInvalideError("Le nom du cours est obligatoire.")
         self._cours = valeur
 
     @property
@@ -53,7 +53,7 @@ class Echeance(ABC):
     @date.setter
     def date(self, valeur: Date) -> None:
         if type(valeur) is not Date:
-            raise EchanceInvalideError("La date doit être valide.")
+            raise EcheanceInvalideError("La date doit être valide.")
         self._date = valeur
 
     @property
