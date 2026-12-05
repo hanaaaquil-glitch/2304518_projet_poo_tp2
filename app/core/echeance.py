@@ -63,3 +63,10 @@ class Echeance(ABC):
     def type_libelle(self) -> None:
         pass
 
+class Travail(Echeance):
+    def type_libelle(self) -> str:
+        return "Travail"
+class Examen(Echeance):
+    def type_libelle(self) -> str:
+        return "Examen"
+
