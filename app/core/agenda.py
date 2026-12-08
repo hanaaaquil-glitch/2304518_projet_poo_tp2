@@ -1,5 +1,4 @@
-import datetime
-
+from datetime import datetime
 from app.core.echeance import Echeance
 from app.core.historique import Action , Operation
 
@@ -25,8 +24,8 @@ class Agenda :
         self._echeances[indice] = echeance
         self._noter_operation(Action.MODIFICATION, echeance.titre)
 
-    def supprimer(self, id_echeance: Echeance) -> None:
-        indice = self._trouver_indice(id_echeance.id)
+    def supprimer(self, id_echeance: str) -> None:
+        indice = self._trouver_indice(id_echeance)
         echeance = self._echeances.pop(indice)
         self._noter_operation(Action.SUPPRESSION, echeance.titre)
 
