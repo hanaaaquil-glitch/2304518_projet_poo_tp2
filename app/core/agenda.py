@@ -33,6 +33,10 @@ class Agenda :
         echeance = self._echeances.pop(indice)
         self._noter_operation(Action.SUPPRESSION, echeance.titre)
 
+    def obtenir(self, id_echeance: str) -> Echeance:
+        indice = self._trouver_indice(id_echeance)
+        return self._echeances[indice]
+
     def changer_statut(self, id_echeance: str, terminee: bool) -> bool:
         indice = self._trouver_indice(id_echeance)
         echeance = self._echeances[indice]
@@ -67,6 +71,7 @@ class Agenda :
     def _noter_operation(self, action: Action, titre: str) -> None:
         operation = Operation(datetime.now(), action, titre)
         self._historique.append(operation)
+
 
 
 
