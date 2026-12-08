@@ -62,7 +62,7 @@ class Agenda :
 
 
     def _noter_operation(self, action: Action, titre: str) -> None:
-        operation = Operation(datetime.now(),titre)
+        operation = Operation(datetime.now(), action, titre)
         self._historique.append(operation)
 
 
