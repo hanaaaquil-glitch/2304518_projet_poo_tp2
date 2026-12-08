@@ -1,34 +1,38 @@
 import json
+from pathlib import Path
+
+from app.core.agenda import Agenda
+from app.core.echeance import Echeance
+
+
+class StockageError(Exception):
+    pass
+class StockageAgenda:
+    """Le fichier de deonnées ne peut pas etre lu ou sauvegarde dans le fichier json"""
 
 
 class StockageJson:
-    def __init__(self, fichier: str = "mes_remises.json") -> None:
-        self.fichier = fichier
+    def __init__(self, fichier: str | Path = "mes_remises.json") -> None:
+        self.chemin: Path = Path(fichier)
 
-    def charger(self) -> dict[str, list[dict[str, object]]]:
+    def charger(self) -> Agenda:
         try:
-            with open(self.fichier, "r", encoding="utf-8") as fichier:
+            with self.chemin.open("r", encoding="utf-8") as fichier:
                 donnees = json.load(fichier)
-
-        except FileNotFoundError:
-            return {"echeances": [], "historique": []}
-
 
         if not isinstance(donnees, dict):
             raise ValueError("Le fichier doit contenir un objet JSON.")
+        lignes_echeances = donnees["echeances"]
+        lignes_historiques = donnees["historiques"]
+        if not isinstance(lignes_echeances, list):
+            raise ValueError("Les echeances doivent etre une liste")
+        if not isinstance(lignes_historiques, list):
+            raise ValueError("Les historiques doivent etre une liste")
 
-        for nom_liste in ("echeances", "historique"):
-            elements = donnees.get(nom_liste)
-
-            if not isinstance(elements, list):
-                raise ValueError(f"« {nom_liste} » doit être une liste.")
-
-            if any(not isinstance(element, dict) for element in elements):
-                raise ValueError(
-                    f"Chaque élément de « {nom_liste} » doit être un objet JSON."
-                )
-
-        return donnees
+        echeances: list[Echeance] = []
+        for ligne in lignes_echeances:
+            if not isinstance(ligne, dict):
+                raise ValueError("Une échéance est invalide.")
 
     def sauvegarder(
         self, donnees: dict[str, list[dict[str, object]]]
