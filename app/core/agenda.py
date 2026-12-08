@@ -18,3 +18,23 @@ class Agenda :
         self._echeances.append(echeance)
         self._noter_operation(Action.AJOUT, echeance.titre)
 
+    def modifier(self, echeance: Echeance) -> None:
+        indice = self._trouver_indice(echeance.id)
+        self._echeances[indice] = echeance
+        self._noter_operation(Action.MODIFICATION, echeance.titre)
+
+    def supprimer(self, id_echeance: Echeance) -> None:
+        indice = self._trouver_indice(id_echeance.id)
+        echeance = self._echeances.pop(indice)
+        self._noter_operation(Action.SUPPRESSION, echeance.titre)
+
+
+
+    def _noter_operation(self, AJOUT, titre):
+        pass
+
+    def _trouver_indice(self, id):
+        pass
+
+
+
