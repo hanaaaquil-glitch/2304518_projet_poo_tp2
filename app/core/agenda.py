@@ -1,9 +1,11 @@
+import datetime
+
 from app.core.echeance import Echeance
 from app.core.historique import Action , Operation
 
 
 class AgendaError(ValueError):
-    """Une opération de l'agenda est invalide"""
+    """Une opération de l'agenda est invalide."""
 
 
 class Agenda :
@@ -28,13 +30,41 @@ class Agenda :
         echeance = self._echeances.pop(indice)
         self._noter_operation(Action.SUPPRESSION, echeance.titre)
 
+    def changer_statut(self, id_echeance: str, terminee: bool) -> bool:
+        indice = self._trouver_indice(id_echeance)
+        echeance = self._echeances[indice]
+        if echeance.terminee == terminee:
+            return False
+        if terminee:
+            echeance.marquer_terminee()
+            action = Action.TERMINEE
+
+        else:
+            echeance.marquer_a_faire()
+            action = Action.REMISE_A_FAIRE
+
+        self._noter_operation(action, echeance.titre)
+        return True
+
+    def lister_echeances(self) -> list[Echeance]:
+        return sorted(self._echeances,
+                      key=lambda echeance:(echeance.date, echeance.cours.lower()),
+                      )
+
+    def lister_historique(self) -> list[Operation]:
+        return list(reversed(self._historique))
+
+    def _trouver_indice(self, id_echeance: str) -> int:
+        for indice, echeance in enumerate(self._echeances):
+            if echeance.id == id_echeance:
+                return indice
+        raise AgendaError("Échéance intouvable")
 
 
-    def _noter_operation(self, AJOUT, titre):
-        pass
+    def _noter_operation(self, action: Action, titre: str) -> None:
+        operation = Operation(datetime.now(),titre)
+        self._historique.append(operation)
 
-    def _trouver_indice(self, id):
-        pass
 
 
 
