@@ -26,3 +26,5 @@ class FabriqueEcheance:
             return Examen(id_echeance, titre, cours, date_echeance, terminee)
 
         raise EcheanceInvalideError("Choisis Travail ou Examen")
+
+
