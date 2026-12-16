@@ -2,7 +2,7 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 
-from app.core import FabriqueEcheance, echeance, historique
+from app.core.FabriqueEcheance import FabriqueEcheance
 from app.core.agenda import Agenda
 from app.core.echeance import Echeance
 from app.core.historique import Operation, Action

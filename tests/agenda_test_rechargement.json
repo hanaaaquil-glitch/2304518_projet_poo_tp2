@@ -1,0 +1,24 @@
+{
+    "echeances": [
+        {
+            "id": "1",
+            "titre": "TP2",
+            "cours": "POO2",
+            "date": "2026-12-20",
+            "type": "Travail",
+            "terminee": true
+        }
+    ],
+    "historique": [
+        {
+            "horodatage": "2026-12-16T03:10:45.334933",
+            "action": "ajout",
+            "titre_echeance": "TP2"
+        },
+        {
+            "horodatage": "2026-12-16T03:10:45.336555",
+            "action": "terminee",
+            "titre_echeance": "TP2"
+        }
+    ]
+}
