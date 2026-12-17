@@ -1,6 +1,6 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget, QPushButton, QHBoxLayout, QLabel, QMainWindow, QVBoxLayout, QScrollArea, QDialog, \
-    QMessageBox
+    QMessageBox, QCheckBox
 
 from app.core import echeance
 from app.core.StockageJson import StockageError
@@ -68,6 +68,21 @@ class FenetreAgenda(QMainWindow):
         bouton_ajouter.setEnabled(service is not None)
         layout.addWidget(bouton_ajouter)
 
+        self.filtre_semaine = QCheckBox("A faire cette semaine")
+        self.filtre_semaine.clicked.connect(self.rafraichir)
+        self.filtre_semaine.setEnabled(service is not None)
+        layout.addWidget(self.filtre_semaine)
+
+        bouton_statistiques = QPushButton("Statistiques")
+        bouton_statistiques.clicked.connect(self.ouvrir_stat)
+        bouton_statistiques.setEnabled(service is not None)
+        layout.addWidget(bouton_statistiques)
+
+        bouton_historiques = QPushButton("Historiques")
+        bouton_historiques.clicked.connect(self.ouvrir_historique)
+        bouton_historiques.setEnabled(service is not None)
+        layout.addWidget(bouton_historiques)
+
         self.zone = QScrollArea()
         self.zone.setWidgetResizable(True)
         layout.addWidget(self.zone)
@@ -82,7 +97,10 @@ class FenetreAgenda(QMainWindow):
 
         contenu = QWidget()
         layout = QVBoxLayout(contenu)
-        echeances = self.service.lister_echeances()
+        if self.filtre_semaine.isChecked():
+            echeances = self.service.lister_semaine()
+        else:
+            echeances = self.service.lister_echeances()
 
         for echeance in echeances:
             ligne = LigneEcheanceWidget(echeance)
@@ -162,3 +180,20 @@ class FenetreAgenda(QMainWindow):
             return
 
         self.rafraichir()
+
+    def ouvrir_stat(self) -> None:
+        if self.service is None:
+            return
+
+        comptes = self.service.compter_a_faire_par_cours()
+        if not comptes:
+            self.ouvrir_liste("Statistique", ["Aucun échéance a faire"])
+            return
+        lignes: list[str] = []
+        maximum = max(comptes.values())
+        for cours in sorted(comptes):
+            nombre = comptes[cours]
+            longueur = max(1,nombre * 20 // maximum )
+            barre = "#" * longueur
+            lignes.append(f"{cours}  {barre}  {nombre}")
+        self.ouvrir_liste("Devoirs a faire par cours", lignes)
