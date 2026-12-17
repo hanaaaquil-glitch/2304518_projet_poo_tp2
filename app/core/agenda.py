@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from app.core.echeance import Echeance
 from app.core.historique import Action , Operation
 
@@ -59,6 +59,25 @@ class Agenda :
         return sorted(self._echeances,
                       key=lambda echeance:(echeance.date, echeance.cours.lower()),
                       )
+
+    def lister_semaine(self, aujourd_hui: date, dimanche: date) -> list[Echeance]:
+            resultats: list[Echeance] = []
+            for echeance in self.lister_echeances():
+                if not echeance.terminee and aujourd_hui <= echeance.date <= dimanche:
+                    resultats.append(echeance)
+            return resultats
+
+    def compter_a_faire_par_cours(self) -> dict[str, int]:
+        comptes: dict[str, int] = {}
+
+        for echeance in self._echeances:
+            if not echeance.terminee:
+                cours = echeance.cours
+                if cours in comptes:
+                    comptes[cours] += 1
+                else:
+                    comptes[cours] = 1
+        return comptes
 
     def lister_historique(self) -> list[Operation]:
         return list(reversed(self._historique))

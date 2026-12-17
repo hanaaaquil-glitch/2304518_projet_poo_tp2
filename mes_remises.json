@@ -1,0 +1,19 @@
+{
+    "echeances": [
+        {
+            "id": "1",
+            "titre": "kmk",
+            "cours": "kj",
+            "date": "2026-12-23",
+            "type": "Travail",
+            "terminee": false
+        }
+    ],
+    "historique": [
+        {
+            "horodatage": "2026-12-16T20:27:22.146209",
+            "action": "ajout",
+            "titre_echeance": "kmk"
+        }
+    ]
+}

@@ -20,6 +20,7 @@ class DialogueEcheance(QDialog):
         self, parent: QWidget, echeance: Echeance | None = None
     ) -> None:
         super().__init__(parent)
+        self.valide: bool = False
         self.setWindowTitle("Ajouter une échéance")
 
         self.champ_titre = QLineEdit()
@@ -61,8 +62,9 @@ class DialogueEcheance(QDialog):
         if not self.champ_cours.text().strip():
             self.message.setText("Entre le nom du cours.")
             return
-
+        self.valide = True
         self.accept()
+
 
     def lire_date(self) -> date:
         jour = self.champ_date.date()

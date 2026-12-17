@@ -66,3 +66,10 @@ class ServiceAgenda:
     def _enregistrer(self, copie: Agenda) -> None:
         self._stockage.sauvegarder(copie)
         self._agenda = copie
+
+    def lister_semaine(self) -> list[Echeance]:
+        echeances = self._agenda.lister_semaine(date.today())
+        return copy.deepcopy(echeances)
+
+    def compter_a_faire_par_cours(self) -> dict[str ,int]:
+        return self._agenda.compter_a_faire_par_cours()
