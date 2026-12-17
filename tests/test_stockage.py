@@ -3,7 +3,9 @@ from pathlib import Path
 
 import pytest
 
+from app.core.FabriqueEcheance import FabriqueEcheance
 from app.core.agenda import Agenda
+from app.core.echeance import EcheanceInvalideError
 from app.core.historique import Action
 from app.core.serviceAgenda import ServiceAgenda
 from app.core.StockageJson import StockageError, StockageJson
@@ -20,7 +22,6 @@ def test_recharger_agenda() -> None:
     stockage.sauvegarder(Agenda())
     service = ServiceAgenda(stockage)
 
-    assert service.lister_echeances() == []
     assert service.lister_echeances() == []
 
     identifiant = service.ajouter("travail", "TP2", "POO2", date(2026, 12, 20))
@@ -66,3 +67,7 @@ def test_fichier_invalide() -> None:
 
     with pytest.raises(StockageError):
         StockageJson(chemin).charger()
+
+def test_type_invalide() -> None:
+    with pytest.raises(EcheanceInvalideError):
+        FabriqueEcheance.creer( "nom","1","TP2","POO",date(2026, 12, 20))

@@ -1,7 +1,9 @@
 from datetime import date
 
-from app.core.agenda import Agenda
-from app.core.echeance import Travail
+import pytest
+
+from app.core.agenda import Agenda, AgendaError
+from app.core.echeance import Travail, EcheanceInvalideError
 from app.core.historique import Action
 
 
@@ -84,3 +86,23 @@ def test_statistiques_par_cours() -> None:
     agenda.ajouter(Travail("4", "TP Web", "Web", jour))
 
     assert agenda.compter_a_faire_par_cours() == {"POO2": 2, "Web": 1}
+
+def test_identifiant_duplique() -> None:
+    agenda = Agenda()
+    jour = date(2026, 12, 20)
+
+    agenda.ajouter(Travail("1", "TP Web", "Web", jour))
+
+    with pytest.raises(AgendaError):
+        agenda.ajouter(Travail("1", "TP2", "POO2", jour))
+
+    assert len(agenda.lister_echeances()) == 1
+    assert len(agenda.lister_historique()) == 1
+
+
+def test_suppression_invalide() -> None:
+    agenda = Agenda()
+    with pytest.raises(AgendaError):
+        agenda.supprimer("100")
+    assert agenda.lister_historique() == []
+

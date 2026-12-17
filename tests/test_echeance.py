@@ -1,6 +1,8 @@
 from datetime import date
 
-from app.core.echeance import Examen, Travail
+import pytest
+
+from app.core.echeance import Examen, Travail, EcheanceInvalideError
 
 
 def test_travail_date_passee() -> None:
@@ -25,4 +27,18 @@ def test_changement_statut_examen() -> None:
 
     examen.marquer_a_faire()
     assert examen.terminee is False
+
+def test_titre_vide() -> None:
+    with pytest.raises(EcheanceInvalideError):
+        Travail("1"," ", "POO", date(2026, 11, 30))
+
+def test_cours_vide() -> None:
+    with pytest.raises(EcheanceInvalideError):
+        Travail("1", "TP2", "   ", date(2026, 12, 20))
+
+def test_date_invalide() -> None:
+    with pytest.raises(EcheanceInvalideError):
+        Travail("1", "Tp2", "POO","20 décembre") # devrait affiché une erreur
+
+
 
