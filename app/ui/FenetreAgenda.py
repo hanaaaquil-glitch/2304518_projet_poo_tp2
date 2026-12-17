@@ -1,8 +1,8 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget, QPushButton, QHBoxLayout, QLabel, QMainWindow, QVBoxLayout, QScrollArea, QDialog, \
-    QMessageBox, QCheckBox, QStackedWidget
+    QMessageBox, QCheckBox, QStackedWidget, QProgressBar
 
-from app.core import echeance
+from app.core.echeance import Echeance, EcheanceInvalideError
 from app.core.StockageJson import StockageError
 from app.core.agenda import AgendaError
 from app.core.serviceAgenda import ServiceAgenda
@@ -14,7 +14,7 @@ class LigneEcheanceWidget(QWidget):
     suppression_demandee = Signal(object)
     statut_demande = Signal(object)
 
-    def __init__(self, echeance: echeance.Echeance) -> None:
+    def __init__(self, echeance: Echeance) -> None:
         super().__init__()
         self.echeance = echeance
 
@@ -120,7 +120,7 @@ class FenetreAgenda(QMainWindow):
     def ouvrir_ajout(self) -> None:
         self.ouvrir_formulaire()
 
-    def ouvrir_formulaire(self, echeance: echeance.Echeance | None = None) -> None:
+    def ouvrir_formulaire(self, echeance: Echeance | None = None) -> None:
         if self.service is None:
             return
 
@@ -141,13 +141,13 @@ class FenetreAgenda(QMainWindow):
                 self.service.modifier(
                     echeance.id, type_echeance, titre, cours, jour
                 )
-        except (AgendaError, echeance.EcheanceInvalideError, StockageError) as erreur:
+        except (AgendaError, EcheanceInvalideError, StockageError) as erreur:
             self.message.setText(str(erreur))
             return
 
         self.rafraichir()
 
-    def supprimer(self, echeance: echeance.Echeance) -> None:
+    def supprimer(self, echeance: Echeance) -> None:
         if self.service is None:
             return
 
@@ -169,7 +169,7 @@ class FenetreAgenda(QMainWindow):
 
         self.rafraichir()
 
-    def changer_statut(self, echeance: echeance.Echeance) -> None:
+    def changer_statut(self, echeance: Echeance) -> None:
         if self.service is None:
             return
 
@@ -189,14 +189,27 @@ class FenetreAgenda(QMainWindow):
         if not comptes:
             self.ouvrir_liste("Statistique", ["Aucun échéance a faire"])
             return
-        lignes: list[str] = []
+        dialogue = QDialog(self)
+        dialogue.setWindowTitle("Statistiques")
+        dialogue.resize(500,200)
+
+        layout = QVBoxLayout(dialogue)
         maximum = max(comptes.values())
+
         for cours in sorted(comptes):
             nombre = comptes[cours]
-            longueur = max(1,nombre * 20 // maximum )
-            barre = "#" * longueur
-            lignes.append(f"{cours}  {barre}  {nombre}")
-        self.ouvrir_liste("Devoirs a faire par cours", lignes)
+
+            layout.addWidget(QLabel(cours))
+            barre = QProgressBar()
+            barre.setRange(0, maximum)
+            barre.setValue(nombre)
+            barre.setFormat(str(nombre))
+
+            layout.addWidget(barre)
+        bouton_fermer = QPushButton("Fermer")
+        bouton_fermer.clicked.connect(dialogue.close)
+        layout.addWidget(bouton_fermer)
+        dialogue.exec()
 
     def ouvrir_historique(self) -> None:
         if self.service is None:

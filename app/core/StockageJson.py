@@ -9,16 +9,7 @@ from app.core.historique import Operation, Action
 
 
 class StockageError(Exception):
-    pass
-class StockageAgenda:
-    """Le fichier de deonnées ne peut pas etre lu ou sauvegarde dans le fichier json"""
-
-    def charger(self):
-        pass
-
-    def sauvegarder(self, copie):
-        pass
-
+    """Erreur de chargement ou de sauvegarde"""
 
 class StockageJson:
     def __init__(self, fichier: str | Path = "mes_remises.json") -> None:

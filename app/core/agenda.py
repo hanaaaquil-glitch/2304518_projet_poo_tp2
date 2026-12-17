@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from app.core.echeance import Echeance
 from app.core.historique import Action , Operation
 
@@ -73,10 +73,7 @@ class Agenda :
         for echeance in self._echeances:
             if not echeance.terminee:
                 cours = echeance.cours
-                if cours in comptes:
-                    comptes[cours] += 1
-                else:
-                    comptes[cours] = 1
+                comptes[cours] = comptes.get(cours, 0) + 1
         return comptes
 
     def lister_historique(self) -> list[Operation]:

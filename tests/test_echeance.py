@@ -25,3 +25,4 @@ def test_changement_statut_examen() -> None:
 
     examen.marquer_a_faire()
     assert examen.terminee is False
+
