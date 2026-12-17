@@ -1,6 +1,5 @@
 import copy
-from datetime import date
-
+from datetime import date, timedelta
 from app.core.FabriqueEcheance import FabriqueEcheance
 from app.core.agenda import Agenda
 from app.core.echeance import Echeance
@@ -67,8 +66,13 @@ class ServiceAgenda:
         self._stockage.sauvegarder(copie)
         self._agenda = copie
 
+# demander au prof
     def lister_semaine(self) -> list[Echeance]:
-        echeances = self._agenda.lister_semaine(date.today())
+        aujourd_hui = date.today()
+        jours_avant_dimanche = 6 - aujourd_hui.weekday()
+        dimanche = aujourd_hui + timedelta(days=jours_avant_dimanche)
+
+        echeances = self._agenda.lister_semaine(aujourd_hui, dimanche)
         return copy.deepcopy(echeances)
 
     def compter_a_faire_par_cours(self) -> dict[str ,int]:

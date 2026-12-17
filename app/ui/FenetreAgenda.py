@@ -1,6 +1,6 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget, QPushButton, QHBoxLayout, QLabel, QMainWindow, QVBoxLayout, QScrollArea, QDialog, \
-    QMessageBox, QCheckBox
+    QMessageBox, QCheckBox, QStackedWidget
 
 from app.core import echeance
 from app.core.StockageJson import StockageError
@@ -197,3 +197,41 @@ class FenetreAgenda(QMainWindow):
             barre = "#" * longueur
             lignes.append(f"{cours}  {barre}  {nombre}")
         self.ouvrir_liste("Devoirs a faire par cours", lignes)
+
+    def ouvrir_historique(self) -> None:
+        if self.service is None:
+            return
+        lignes: list[str] = []
+        for operation in self.service.lister_historique():
+            heure = operation.horodatage.strftime("%d/%m/%Y %H:%M")
+            action = operation.action.value
+            lignes.append(f"{heure} | {action} | {operation.titre_echeance}")
+
+        if not lignes:
+            lignes.append("Aucune opération enregistrée.")
+
+        self.ouvrir_liste("Historique", lignes)
+
+    def ouvrir_liste(self, titre: str, lignes: list[str]) -> None:
+        dialogue = QDialog(self)
+        dialogue.setWindowTitle(titre)
+        dialogue.resize(500,300)
+
+        contenu = QWidget()
+        liste = QVBoxLayout(contenu)
+
+        for texte in lignes:
+            liste.addWidget(QLabel(texte))
+
+        liste.addStretch()
+        zone = QScrollArea()
+        zone.setWidgetResizable(True)
+        zone.setWidget(contenu)
+
+        layout = QVBoxLayout(dialogue)
+        layout.addWidget(zone)
+
+        bouton_fermer = QPushButton("Fermer")
+        bouton_fermer.clicked.connect(dialogue.close)
+        layout.addWidget(bouton_fermer)
+        dialogue.exec()
