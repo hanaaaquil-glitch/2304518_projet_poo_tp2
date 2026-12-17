@@ -40,3 +40,47 @@ def test_supprimer_travail() -> None:
 
     assert agenda.lister_echeances() == []
     assert agenda.lister_historique()[0].action == Action.SUPPRESSION
+
+def test_filtre_semaine() -> None:
+    agenda = Agenda()
+    aujourd_hui = date(2026, 12, 16)
+    dimanche = date(2026, 12, 20)
+
+    agenda.ajouter(Travail("1", "En retard", "POO2", date(2026, 12, 15)))
+    agenda.ajouter(Travail("2", "Pour aujourd'hui", "POO2", aujourd_hui))
+    agenda.ajouter(Travail("3", "Déjà terminé", "POO2", aujourd_hui, True))
+    agenda.ajouter(Travail("4", "Pour dimanche", "Web", dimanche))
+    agenda.ajouter(Travail("5", "Pour lundi", "Web", date(2026, 12, 21)))
+
+    resultats = agenda.lister_semaine(aujourd_hui,dimanche)
+
+    assert len(resultats) == 2
+    assert resultats[0].id == "2"
+    assert resultats[1].id == "4"
+
+def test_tri_par_date_et_cours() -> None:
+    agenda = Agenda()
+    jour = date(2026, 12, 20)
+
+    agenda.ajouter(Travail("1", "TP Web", "Web", jour))
+    agenda.ajouter(Travail("2", "TP philo", "algo", jour))
+    agenda.ajouter(Travail("3", "TP précédent", "POO2", date(2026, 12, 19)))
+
+    resultats = agenda.lister_echeances()
+
+    assert resultats[0].id == "3"
+    assert resultats[1].id == "2"
+    assert resultats[2].id == "1"
+
+def test_statistiques_par_cours() -> None:
+    agenda = Agenda()
+    jour = date(2026, 12, 20)
+
+    assert agenda.compter_a_faire_par_cours() == {}
+
+    agenda.ajouter(Travail("1", "Ancien TP", "POO2", date(2026, 12, 10)))
+    agenda.ajouter(Travail("2", "Nouveau TP", "POO2", jour))
+    agenda.ajouter(Travail("3", "TP terminé", "POO2", jour, True))
+    agenda.ajouter(Travail("4", "TP Web", "Web", jour))
+
+    assert agenda.compter_a_faire_par_cours() == {"POO2": 2, "Web": 1}
