@@ -12,9 +12,10 @@ def main() -> int:
 
     try:
         service = ServiceAgenda(StockageJson())
-        fenetre = FenetreAgenda(service)
     except StockageError as erreur:
         fenetre = FenetreAgenda(None, str(erreur))
+    else:
+        fenetre = FenetreAgenda(service)
 
     fenetre.show()
     return application.exec()
