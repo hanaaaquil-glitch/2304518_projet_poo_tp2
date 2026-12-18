@@ -14,7 +14,7 @@
             "cours": "philo",
             "date": "2026-12-15",
             "type": "Examen",
-            "terminee": false
+            "terminee": true
         },
         {
             "id": "3",
@@ -29,6 +29,14 @@
             "titre": "tp2",
             "cours": "poo",
             "date": "2026-12-18",
+            "type": "Travail",
+            "terminee": true
+        },
+        {
+            "id": "5",
+            "titre": "dessin",
+            "cours": "Danse",
+            "date": "2028-06-23",
             "type": "Travail",
             "terminee": false
         }
@@ -158,6 +166,21 @@
             "horodatage": "2026-12-17T23:21:21.182769",
             "action": "ajout",
             "titre_echeance": "examen philo"
+        },
+        {
+            "horodatage": "2026-12-17T23:38:06.272597",
+            "action": "ajout",
+            "titre_echeance": "dessin"
+        },
+        {
+            "horodatage": "2026-12-17T23:38:22.052302",
+            "action": "terminee",
+            "titre_echeance": "examen philo"
+        },
+        {
+            "horodatage": "2026-12-17T23:38:25.582330",
+            "action": "terminee",
+            "titre_echeance": "tp2"
         }
     ]
 }

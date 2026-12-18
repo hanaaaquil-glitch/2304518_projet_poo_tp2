@@ -15,6 +15,7 @@ uv sync
 uv run python main.py
 ```
 
+
 ## Utilisation
 
 - Ajouter, modifier ou supprimer un travail ou un examen.
