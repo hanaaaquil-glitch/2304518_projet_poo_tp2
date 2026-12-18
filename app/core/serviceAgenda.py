@@ -17,15 +17,15 @@ class ServiceAgenda:
         for echeance in self._agenda.lister_echeances():
             identifiants.append(echeance.id)
 
-        numero = 1
+        numero = 1 # commence par 1
         while str(numero) in identifiants:
             numero += 1
 
         id_echeance = str(numero)
+
         nouvelle = FabriqueEcheance.creer(
             type_echeance, id_echeance, titre, cours, jour
         )
-
         copie = copy.deepcopy(self._agenda)
         copie.ajouter(nouvelle)
         self._enregistrer(copie)
@@ -66,7 +66,7 @@ class ServiceAgenda:
         self._stockage.sauvegarder(copie)
         self._agenda = copie
 
-# demander au prof
+    #reference : https://stackoverflow.com/questions/55600401/pandas-return-the-next-sunday-for-every-row/55600693#55600693
     def lister_semaine(self) -> list[Echeance]:
         aujourd_hui = date.today()
         jours_avant_dimanche = 6 - aujourd_hui.weekday()

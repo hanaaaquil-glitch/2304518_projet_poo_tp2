@@ -1,34 +1,34 @@
 {
     "echeances": [
         {
-            "id": "5",
-            "titre": "qdfvcxs",
-            "cours": "sadf",
-            "date": "2026-12-21",
-            "type": "Travail",
+            "id": "2",
+            "titre": "examenPooo",
+            "cours": "poo",
+            "date": "2026-12-11",
+            "type": "Examen",
             "terminee": false
         },
         {
             "id": "4",
-            "titre": "werfg",
-            "cours": "dffd",
-            "date": "2026-12-23",
+            "titre": "examen philo",
+            "cours": "philo",
+            "date": "2026-12-15",
+            "type": "Examen",
+            "terminee": false
+        },
+        {
+            "id": "3",
+            "titre": "tp web",
+            "cours": "web3",
+            "date": "2026-12-15",
             "type": "Travail",
             "terminee": false
         },
         {
             "id": "1",
-            "titre": "kmk",
-            "cours": "kj",
-            "date": "2026-12-23",
-            "type": "Travail",
-            "terminee": true
-        },
-        {
-            "id": "2",
-            "titre": "hh",
-            "cours": "dff",
-            "date": "2026-12-30",
+            "titre": "tp2",
+            "cours": "poo",
+            "date": "2026-12-18",
             "type": "Travail",
             "terminee": false
         }
@@ -118,6 +118,46 @@
             "horodatage": "2026-12-17T16:55:32.936917",
             "action": "terminee",
             "titre_echeance": "kmk"
+        },
+        {
+            "horodatage": "2026-12-17T23:20:23.750229",
+            "action": "suppression",
+            "titre_echeance": "qdfvcxs"
+        },
+        {
+            "horodatage": "2026-12-17T23:20:25.205147",
+            "action": "suppression",
+            "titre_echeance": "werfg"
+        },
+        {
+            "horodatage": "2026-12-17T23:20:26.419613",
+            "action": "suppression",
+            "titre_echeance": "kmk"
+        },
+        {
+            "horodatage": "2026-12-17T23:20:27.654459",
+            "action": "suppression",
+            "titre_echeance": "hh"
+        },
+        {
+            "horodatage": "2026-12-17T23:20:39.192313",
+            "action": "ajout",
+            "titre_echeance": "tp2"
+        },
+        {
+            "horodatage": "2026-12-17T23:20:54.151846",
+            "action": "ajout",
+            "titre_echeance": "examenPooo"
+        },
+        {
+            "horodatage": "2026-12-17T23:21:05.488641",
+            "action": "ajout",
+            "titre_echeance": "tp web"
+        },
+        {
+            "horodatage": "2026-12-17T23:21:21.182769",
+            "action": "ajout",
+            "titre_echeance": "examen philo"
         }
     ]
 }

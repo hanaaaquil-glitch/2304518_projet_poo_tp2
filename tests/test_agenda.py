@@ -31,7 +31,7 @@ def test_statut_sans_doublon() -> None:
     assert agenda.changer_statut("1", True) is False
 
     historique = agenda.lister_historique()
-    assert len(historique) == 2 ##demande au prof si c,est correct
+    assert len(historique) == 2
     assert historique[0].action == Action.TERMINEE
 
 def test_supprimer_travail() -> None:

@@ -46,6 +46,7 @@ class StockageJson:
                     ligne["id"],
                     ligne["titre"],
                     ligne["cours"],
+                    #reference pour converitr string to a date : https://stackoverflow.com/questions/69947365/how-to-specify-date-as-a-data-type-in-json
                     date.fromisoformat(ligne["date"]),
                     ligne["terminee"],
                 )
@@ -92,7 +93,7 @@ class StockageJson:
                 "action": operation.action.value,
                 "titre_echeance": operation.titre_echeance,
             })
-
+        #reference (ligne 677-684) : https://github.com/jundot/omlx/blob/main/omlx/api/responses_utils.py
         donnees = {"echeances": echeances, "historique": historique}
         temporaire = Path(str(self.chemin) + ".tmp")
 

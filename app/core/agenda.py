@@ -63,7 +63,7 @@ class Agenda :
     def lister_semaine(self, aujourd_hui: date, dimanche: date) -> list[Echeance]:
             resultats: list[Echeance] = []
             for echeance in self.lister_echeances():
-                if not echeance.terminee and aujourd_hui <= echeance.date <= dimanche:
+                if not echeance.terminee and aujourd_hui <= echeance.date <= dimanche: #
                     resultats.append(echeance)
             return resultats
 
