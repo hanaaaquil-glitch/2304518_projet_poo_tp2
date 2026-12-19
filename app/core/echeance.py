@@ -8,12 +8,7 @@ class EcheanceInvalideError(ValueError):
 
 class Echeance(ABC):
     def __init__(
-        self,
-        id_echeance: str,
-        titre: str,
-        cours: str,
-        date_echance: Date,
-        terminee: bool = False,) -> None:
+        self, id_echeance: str,titre: str,cours: str, date_echance: Date, terminee: bool = False,) -> None:
         self._id_echance = id_echeance
         self.titre = titre
         self.cours = cours

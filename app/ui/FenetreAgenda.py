@@ -10,6 +10,7 @@ from app.ui.dialogueEcheance import DialogueEcheance
 
 
 class LigneEcheanceWidget(QWidget):
+
     modification_demandee = Signal(object)
     suppression_demandee = Signal(object)
     statut_demande = Signal(object)

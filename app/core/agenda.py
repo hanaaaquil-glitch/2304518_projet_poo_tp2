@@ -11,10 +11,10 @@ class Agenda :
     def __init__(self, echeances:list[Echeance] | None = None,
                  historique: list[Operation] | None = None,) -> None:
 
-        self._echeances: list[Echeance] = list(echeances or []) ## soit commence avec un echeance sinon la liste est vide
+        self._echeances: list[Echeance] = list(echeances or [])
         self._historique: list[Operation] = list(historique or [])
 
-        identifiants = {echeance.id for echeance in self._echeances} ## verifie les iden des echeances
+        identifiants = {echeance.id for echeance in self._echeances}
         if len(identifiants) != len(self._echeances):
             raise AgendaError("Deux échéances ont le meme identifiant .")
 
@@ -56,9 +56,7 @@ class Agenda :
         return True
 
     def lister_echeances(self) -> list[Echeance]:
-        return sorted(self._echeances,
-                      key=lambda echeance:(echeance.date, echeance.cours.lower()),
-                      )
+        return sorted(self._echeances,key=lambda echeance:(echeance.date, echeance.cours.lower()),)
 
     def lister_semaine(self, aujourd_hui: date, dimanche: date) -> list[Echeance]:
             resultats: list[Echeance] = []
